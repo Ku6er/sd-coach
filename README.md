@@ -66,3 +66,7 @@ For M0–M6 and M8 assess the row's checkpoint. For M7 require all six dimension
 Copy [blank learner record](learner-template.md) outside the shared curriculum for each learner. Keep prompts and coach notes separate during delivery. Record prior exposure so a published example never counts as a fresh mock. Share only the trainer directory.
 
 For each new lesson add a stable ID, prerequisites, objective, timed learner prompts, coach explanation, worked example, hints, common mistakes, independent variant, pass criteria and remediation. Link it above. Test it by starting with a blank learner record and no access to previous chats.
+
+## API contracts in expected answers
+
+Starting at M0-01 Exercise 4, show every endpoint used in the scenario in the debrief. Teach method, path, inputs, account context, sample response, success status and relevant errors. Include state annotations at failure boundaries. Introduce retries, pagination and versioning when they arise. For non-HTTP designs document the equivalent methods or messages. Teach each concept before grading it independently.

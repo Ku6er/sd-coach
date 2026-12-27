@@ -28,6 +28,8 @@ sequenceDiagram
     alt Write committed
         Store-->>API: Durable
         API-->>Laptop: Saved
+        Note over Laptop: Browser closes
+        Note over Store: Note 7 remains committed
         Phone->>API: Open note 7
         API->>Store: Read account and note 7
         Store-->>API: milk
@@ -39,6 +41,28 @@ sequenceDiagram
 ```
 
 Use a server-issued note ID. For edits and reads, check ownership before touching data. A timeout after submission leaves the outcome uncertain. Read back the stored version before deciding whether to retry.
+
+## Edit and reopen · Exercise 3
+
+```mermaid
+sequenceDiagram
+    participant Phone
+    participant API
+    participant Store
+    participant Laptop
+    Phone->>API: PUT /v1/notes/7 with Buy bread
+    API->>Store: Update note 7 for signed-in account
+    Store-->>API: Committed
+    API-->>Phone: 200 OK
+    Note over Phone: App closes
+    Note over Store: Note 7 still contains Buy bread
+    Laptop->>API: GET /v1/notes/7
+    API->>Store: Read note 7 for signed-in account
+    Store-->>API: Buy bread
+    API-->>Laptop: 200 OK with Buy bread
+```
+
+Both endpoints require a signed-in account. PUT replaces the editable content with JSON `{"text":"Buy bread"}`. GET has no request body. Both return 200 with `{"id":7,"text":"Buy bread"}` on success. Return 400 for missing text on PUT, 401 for no session and 404 for a missing or inaccessible note. See the [bookmark contract](../../M0-01.md) for creating and listing records.
 
 ## Requirement checks
 
